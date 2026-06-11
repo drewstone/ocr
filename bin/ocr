@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Wrapper: run the CLI with the project venv, from any directory. (Linux/macOS)
+# Deliberately no `cd`: relative paths you pass (folders, export files) must
+# resolve against YOUR current directory, not the repo.
+set -e
+DIR="$(cd "$(dirname "$0")/.." && pwd)"
+PY="$DIR/.venv/bin/python"
+[ -x "$PY" ] || PY="$(command -v python3 || command -v python)"
+export PYTHONPATH="$DIR${PYTHONPATH:+:$PYTHONPATH}"
+exec "$PY" -m ocr.cli "$@"

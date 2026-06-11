@@ -1,0 +1,7 @@
+.venv/
+bin/ocr_vision
+__pycache__/
+*.pyc
+*.pdf
+*.png
+samples/
